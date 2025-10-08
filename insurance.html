@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance - Fleet Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-truck"></i> Fleet Manager</h2>
+      <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="vehicles.html"><i class="fas fa-car"></i> Vehicles</a></li>
+      <li><a href="drivers.html"><i class="fas fa-user-tie"></i> Drivers</a></li>
+      <li><a href="insurance.html" class="active"><i class="fas fa-shield-alt"></i> Insurance</a></li>
+      <li><a href="maintenance.html"><i class="fas fa-tools"></i> Maintenance</a></li>
+      <li><a href="fuel.html"><i class="fas fa-gas-pump"></i> Fuel Logs</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <header class="main-header">
+      <h1><i class="fas fa-shield-alt"></i> Insurance</h1>
+    </header>
+
+    <!-- Add Insurance Form -->
+    <div class="form-container">
+      <form id="insuranceForm" class="form-grid">
+        <div class="form-group">
+          <label for="policyNumber">Policy Number *</label>
+          <input type="text" id="policyNumber" class="form-input" placeholder="Enter policy number" required>
+        </div>
+        <div class="form-group">
+          <label for="insuredVehicle">Insured Vehicle *</label>
+          <select id="insuredVehicle" class="form-select" required>
+            <option value="">Select Vehicle</option>
+            <!-- Options will be filled from script.js -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date *</label>
+          <input type="date" id="expiryDate" class="form-input" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Insurance
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Insurance Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2 class="table-title"><i class="fas fa-file-contract"></i> Insurance Records</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Policy</th>
+            <th>Vehicle</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="insuranceList">
+          <!-- Insurance rows go here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

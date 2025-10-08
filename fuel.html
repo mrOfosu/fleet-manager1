@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Logs - Fleet Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-truck"></i> Fleet Manager</h2>
+      <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="vehicles.html"><i class="fas fa-car"></i> Vehicles</a></li>
+      <li><a href="drivers.html"><i class="fas fa-user-tie"></i> Drivers</a></li>
+      <li><a href="insurance.html"><i class="fas fa-shield-alt"></i> Insurance</a></li>
+      <li><a href="maintenance.html"><i class="fas fa-tools"></i> Maintenance</a></li>
+      <li><a href="fuel.html" class="active"><i class="fas fa-gas-pump"></i> Fuel Logs</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <header class="main-header">
+      <h1><i class="fas fa-gas-pump"></i> Fuel Logs</h1>
+    </header>
+
+    <!-- Add Fuel Log Form -->
+    <div class="form-container">
+      <form id="fuelForm" class="form-grid">
+        <div class="form-group">
+          <label for="fuelVehicle">Vehicle *</label>
+          <select id="fuelVehicle" class="form-select" required>
+            <option value="">Select Vehicle</option>
+            <!-- Options will be filled from script.js -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fuelDate">Date *</label>
+          <input type="date" id="fuelDate" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="fuelAmount">Amount (Liters)</label>
+          <input type="number" id="fuelAmount" class="form-input" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="fuelCost">Cost ($)</label>
+          <input type="number" id="fuelCost" class="form-input" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Fuel Log
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Fuel Logs Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2 class="table-title"><i class="fas fa-list"></i> Fuel Records</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Cost</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="fuelList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

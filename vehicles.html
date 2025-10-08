@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicles - Fleet Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-truck"></i> Fleet Manager</h2>
+      <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="vehicles.html" class="active"><i class="fas fa-car"></i> Vehicles</a></li>
+      <li><a href="drivers.html"><i class="fas fa-user-tie"></i> Drivers</a></li>
+      <li><a href="insurance.html"><i class="fas fa-shield-alt"></i> Insurance</a></li>
+      <li><a href="maintenance.html"><i class="fas fa-tools"></i> Maintenance</a></li>
+      <li><a href="fuel.html"><i class="fas fa-gas-pump"></i> Fuel Logs</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <header class="main-header">
+      <h1><i class="fas fa-car"></i> Vehicles</h1>
+    </header>
+
+    <!-- Add Vehicle Form -->
+    <div class="form-container">
+      <form id="vehicleForm" class="form-grid">
+        <div class="form-group">
+          <label for="vehicleName">Vehicle Name *</label>
+          <input type="text" id="vehicleName" class="form-input" placeholder="Enter vehicle name" required>
+        </div>
+        <div class="form-group">
+          <label for="plateNumber">Plate Number *</label>
+          <input type="text" id="plateNumber" class="form-input" placeholder="Enter plate number" required>
+        </div>
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select id="vehicleType" class="form-select" required>
+            <option value="Car">Car</option>
+            <option value="Truck">Truck</option>
+            <option value="Bus">Bus</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vehicleStatus">Status</label>
+          <select id="vehicleStatus" class="form-select">
+            <option value="Active">Active</option>
+            <option value="In Repair">In Repair</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vehicleImage">Vehicle Image</label>
+          <input type="file" id="vehicleImage" class="form-input" accept="image/*">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Vehicle
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="filters-section">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="searchVehicle">Search</label>
+          <input type="text" id="searchVehicle" class="filter-input" placeholder="Search by name or plate...">
+        </div>
+        <div class="filter-group">
+          <label for="filterType">Type</label>
+          <select id="filterType" class="filter-select">
+            <option value="">All Types</option>
+            <option value="Car">Car</option>
+            <option value="Truck">Truck</option>
+            <option value="Bus">Bus</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus" class="filter-select">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="In Repair">In Repair</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2 class="table-title"><i class="fas fa-list"></i> Fleet List</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Plate</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="vehicleList">
+          <!-- Vehicle rows go here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
